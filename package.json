@@ -1,0 +1,35 @@
+{
+  "name": "@mx7/nodejs-rnd-media-server",
+  "version": "1.0.0",
+  "type": "module",
+  "module": "./dist/main.js",
+  "license": "MIT",
+  "scripts": {
+    "dev": "yarn concurrently \"yarn tw:watch\" \"tsx watch src/main\"",
+    "build": "tsc",
+    "start": "yarn dev",
+    "tw:watch": "yarn tailwindcss -i ./src/tailwind.css -o ./src/assets/main.css --watch"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "devDependencies": {
+    "@types/fluent-ffmpeg": "^2.1.24",
+    "@types/node": "^20.11.7",
+    "@typescript-eslint/eslint-plugin": "^6.19.1",
+    "@typescript-eslint/parser": "^6.19.1",
+    "autoprefixer": "^10.4.17",
+    "concurrently": "^9.2.1",
+    "eslint": "^8.56.0",
+    "postcss": "^8.4.33",
+    "tailwindcss": "^3.4.1",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@types/dotenv": "^8.2.0",
+    "dotenv": "^16.4.1",
+    "ffmpeg-static": "^5.2.0",
+    "fluent-ffmpeg": "^2.1.2"
+  }
+}

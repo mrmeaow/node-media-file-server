@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   VIDEO PAGE STYLES
+   ============================================ */
+
+.video_page {
+  @apply flex flex-col items-center 
+   p-6 md:p-12 w-full
+   min-h-screen pt-8;
+}
+
+.container {
+  @apply w-full max-w-7xl flex 
+  mx-auto justify-center items-center relative
+  aspect-video
+  shadow-2xl rounded-2xl overflow-hidden
+  bg-black/5 backdrop-blur-sm
+  border border-white/20;
+}
+
+.video-js {
+  @apply rounded-2xl overflow-hidden w-full h-full;
+}
+
+/* ============================================
+   FILE EXPLORER STYLES
+   ============================================ */
+
+/* Directory Grid */
+.dirs {
+  @apply w-full;
+}
+
+.dirs_container {
+  @apply grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3 sm:gap-4;
+}
+
+.dir_item > a {
+  @apply w-full flex items-center gap-3 sm:gap-4
+  bg-white hover:bg-blue-50
+  p-3 sm:p-4 rounded-xl
+  transition-all duration-300 ease-out
+  shadow-md hover:shadow-xl
+  border border-slate-200 hover:border-blue-300
+  transform hover:-translate-y-1
+  cursor-pointer
+  min-h-[72px];
+}
+
+.dir_item > a > div:first-child {
+  @apply flex-shrink-0;
+}
+
+.dir_item > a > div:nth-child(2) {
+  @apply flex-1 min-w-0;
+}
+
+.dir_item > a > span:last-child {
+  @apply flex-shrink-0;
+}
+
+/* Files Grid */
+.files-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3 sm:gap-4;
+}
+
+.file-item > a {
+  @apply w-full flex items-center gap-3 sm:gap-4
+  bg-white hover:bg-purple-50
+  p-3 sm:p-4 rounded-xl
+  transition-all duration-300 ease-out
+  shadow-md hover:shadow-xl
+  border border-slate-200 hover:border-purple-300
+  transform hover:-translate-y-1
+  cursor-pointer
+  min-h-[72px];
+}
+
+.file-item > a > div:first-child {
+  @apply flex-shrink-0;
+}
+
+.file-item > a > div:nth-child(2) {
+  @apply flex-1 min-w-0;
+}
+
+.file-item > a > span:last-child {
+  @apply flex-shrink-0;
+}
+
+/* Navigation Buttons */
+.go_back,
+.go_home {
+  @apply inline-flex items-center gap-2
+  rounded-xl py-2.5 px-4
+  font-medium text-sm
+  transition-all duration-300 ease-out
+  shadow-md hover:shadow-lg
+  transform hover:-translate-y-0.5
+  border border-white/20;
+}
+
+.go_back {
+  @apply bg-gradient-to-r from-slate-500 to-slate-600
+  hover:from-slate-600 hover:to-slate-700
+  text-white;
+}
+
+.go_home {
+  @apply bg-gradient-to-r from-orange-500 to-orange-600
+  hover:from-orange-600 hover:to-orange-700
+  text-white;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 640px) {
+  .video_page {
+    @apply p-4 gap-y-6;
+  }
+  
+  .container {
+    @apply rounded-xl mt-12 shadow-xl;
+  }
+  
+  .dirs_container,
+  .files-grid {
+    @apply gap-3;
+  }
+  
+  .dir_item > a,
+  .file-item > a {
+    @apply p-3 gap-3 text-sm;
+  }
+  
+  .dir_item > a > div:first-child,
+  .file-item > a > div:first-child {
+    @apply w-10 h-10;
+  }
+  
+  .dir_item > a > div:first-child span,
+  .file-item > a > div:first-child span {
+    @apply text-base;
+  }
+}
+
+/* ============================================
+   UTILITY ANIMATIONS
+   ============================================ */
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dir_item,
+.file-item {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.dir_item:nth-child(1) { animation-delay: 0.05s; }
+.dir_item:nth-child(2) { animation-delay: 0.1s; }
+.dir_item:nth-child(3) { animation-delay: 0.15s; }
+.dir_item:nth-child(4) { animation-delay: 0.2s; }
+.dir_item:nth-child(5) { animation-delay: 0.25s; }
+.dir_item:nth-child(6) { animation-delay: 0.3s; }
+
+.file-item:nth-child(1) { animation-delay: 0.05s; }
+.file-item:nth-child(2) { animation-delay: 0.1s; }
+.file-item:nth-child(3) { animation-delay: 0.15s; }
+.file-item:nth-child(4) { animation-delay: 0.2s; }
+.file-item:nth-child(5) { animation-delay: 0.25s; }
+.file-item:nth-child(6) { animation-delay: 0.3s; }
